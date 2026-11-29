@@ -25,6 +25,9 @@ public:
     void initProjectBar();
     void initEditor();
 
+    void createProjectWidget();
+    void createOpenFilesWidget();
+
     ~MainWindow();
 private:
     QWidget *centralWidget;

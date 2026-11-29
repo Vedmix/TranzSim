@@ -99,15 +99,10 @@ void MainWindow::initCentralWidget(){
 void MainWindow::initProjectBar(){
     projectBarWidget = new QWidget();
 
-    fileIsOpenWidget = new QWidget();
-    projectWidget = new QWidget();
-
-    projectWidget->setStyleSheet("background-color: #90EE90;");
-    fileIsOpenWidget->setStyleSheet("background-color: #87CEEB;");
-
     QVBoxLayout *projectBarLayout = new QVBoxLayout(projectBarWidget);
-    QVBoxLayout *projectLayout = new QVBoxLayout(projectWidget);
-    QVBoxLayout *fileIsOpenLayout = new QVBoxLayout(fileIsOpenWidget);
+
+    createProjectWidget();
+    createOpenFilesWidget();
 
     projectBarLayout->setContentsMargins(5, 5, 5, 5);
     projectBarLayout->setSpacing(10);
@@ -115,9 +110,54 @@ void MainWindow::initProjectBar(){
     projectBarLayout->addWidget(fileIsOpenWidget, 2);
 }
 
+void MainWindow::createProjectWidget(){
+    projectWidget = new QWidget();
+    QVBoxLayout *projectLayout = new QVBoxLayout(projectWidget);
+
+    QWidget *header = new QWidget();
+    QHBoxLayout *headerLayout = new QHBoxLayout(header);
+    QLabel *title = new QLabel("Project:");
+    headerLayout->addWidget(title);
+
+    QWidget *content = new QWidget();
+    QVBoxLayout *contentLayout = new QVBoxLayout(content);
+    QLabel* emptyProject = new QLabel("No active projects");
+    contentLayout->addWidget(emptyProject, 0, Qt::AlignCenter);
+    content->setStyleSheet("background-color: #dddddd;");
+
+    projectLayout->setContentsMargins(0, 0, 0, 0);
+    projectLayout->addWidget(header, 1);
+    projectLayout->addWidget(content, 20);
+
+
+
+}
+
+void MainWindow::createOpenFilesWidget(){
+    fileIsOpenWidget = new QWidget();
+    QVBoxLayout *fileIsOpenLayout = new QVBoxLayout(fileIsOpenWidget);
+
+    QWidget *header = new QWidget();
+    QHBoxLayout *headerLayout = new QHBoxLayout(header);
+    QLabel *title = new QLabel("Open files:");
+    headerLayout->addWidget(title);
+
+
+    QWidget *content = new QWidget();
+    QVBoxLayout *contentLayout = new QVBoxLayout(content);
+    QLabel *emptyFile = new QLabel("No active files");
+    contentLayout->addWidget(emptyFile, 0, Qt::AlignCenter);
+    content->setStyleSheet("background-color: #dddddd;");
+
+    fileIsOpenLayout->setContentsMargins(0, 0, 0, 0);
+    fileIsOpenLayout->addWidget(header, 1);
+    fileIsOpenLayout->addWidget(content, 10);
+
+}
+
 void MainWindow::initEditor(){
     editorWidget = new QWidget();
-    editorWidget->setStyleSheet("background-color: #F08080;");
+    editorWidget->setStyleSheet("background-color: #dddddd;");
     QVBoxLayout *editorLayout = new QVBoxLayout(editorWidget);
 
 
