@@ -28,7 +28,11 @@ public:
     ~MainWindow();
 private:
     QWidget *centralWidget;
+
+    QWidget *projectBarWidget;
     QWidget *projectWidget;
+    QWidget *fileIsOpenWidget;
+
     QWidget *editorWidget;
 
     QHBoxLayout *mainLayout;

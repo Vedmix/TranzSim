@@ -91,15 +91,28 @@ void MainWindow::initCentralWidget(){
     initProjectBar();
     initEditor();
 
-    mainLayout->addWidget(projectWidget, 1);
+    mainLayout->setContentsMargins(5, 5, 5, 5);
+    mainLayout->addWidget(projectBarWidget, 1);
     mainLayout->addWidget(editorWidget, 4);
 }
 
 void MainWindow::initProjectBar(){
-    projectWidget = new QWidget();
-    projectWidget->setStyleSheet("background-color: #90EE90;");
-    QVBoxLayout *projectLayout = new QVBoxLayout(projectWidget);
+    projectBarWidget = new QWidget();
 
+    fileIsOpenWidget = new QWidget();
+    projectWidget = new QWidget();
+
+    projectWidget->setStyleSheet("background-color: #90EE90;");
+    fileIsOpenWidget->setStyleSheet("background-color: #87CEEB;");
+
+    QVBoxLayout *projectBarLayout = new QVBoxLayout(projectBarWidget);
+    QVBoxLayout *projectLayout = new QVBoxLayout(projectWidget);
+    QVBoxLayout *fileIsOpenLayout = new QVBoxLayout(fileIsOpenWidget);
+
+    projectBarLayout->setContentsMargins(5, 5, 5, 5);
+    projectBarLayout->setSpacing(10);
+    projectBarLayout->addWidget(projectWidget, 4);
+    projectBarLayout->addWidget(fileIsOpenWidget, 2);
 }
 
 void MainWindow::initEditor(){
