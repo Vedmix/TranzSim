@@ -32,4 +32,15 @@ private:
     QWidget *editorWidget;
 
     QHBoxLayout *mainLayout;
+
+    QList<QString> menuNames = {"File","Edit","Options"};
+
+    QList<QString> fileActionNames = {"New file", "New project", "Open file", "Open project", "Save", "Close file", "Close project", "Quit"};
+    QList<QString> fileActionIcons = {"pics/newF.png", "pics/newP.png", "pics/openF.png", "pics/openP.png", "pics/save.png", "pics/close.png", "pics/close.png", "pics/quit.png", };
+
+    QList<QString> editActionNames = {"Redo", "Undo"};
+    QList<QString> editActionIcons = {"pics/redo.png", "pics/undo.png"};
+
+    QList<QString> optionsActionNames = {"General", "Style"};
+    QList<QString> optionsActionIcons = {"pics/general.png", "pics/style.png"};
 };

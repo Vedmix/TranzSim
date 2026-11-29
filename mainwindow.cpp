@@ -22,62 +22,67 @@ void MainWindow::initMenu(){
     QMenu *editMenu = nullptr;
     QMenu *optionsMenu = nullptr;
 
-    QList<QString> menuNames = {"File","Edit","Options"};
-    QList<QString> fileActionNames = {"New file", "New project", "Open file", "Open project", "Save", "Close file", "Close project", "Quit"};
-    QList<QString> editActionNames = {"Redo", "Undo"};
-    QList<QString> optionsActionNames = {"General", "Style"};
-
-    for (const QString &name : menuNames){
-        QMenu *menu = bar->addMenu(name);
-        if (name == "File"){
+    for (int i=0; i < menuNames.size(); ++i){
+        QMenu *menu = bar->addMenu(menuNames[i]);
+        switch(i){
+        case(0):
             fileMenu = menu;
-        } else if (name == "Edit"){
+            break;
+        case(1):
             editMenu = menu;
-        } else if (name == "Options"){
+            break;
+        case(2):
             optionsMenu = menu;
+            break;
         }
     }
 
-    for (const QString &name : fileActionNames){
-        QAction *action = new QAction(name, this);
-        if ( name == "New file"){
-            action->setIcon(QIcon("pics/new.png"));
-        } else if (name == "New project"){
-            action->setIcon(QApplication::style()->standardIcon(QStyle::SP_FileDialogNewFolder));
-        } else if (name == "Open file"){
-            action->setIcon(QApplication::style()->standardIcon(QStyle::SP_FileDialogStart));
-        } else if (name == "Open project"){
-            action->setIcon(QApplication::style()->standardIcon(QStyle::SP_DirOpenIcon));
-        } else if (name == "Save"){
-            action->setIcon(QApplication::style()->standardIcon(QStyle::SP_DriveFDIcon));
-        } else if (name == "Close file"){
-            action->setIcon(QApplication::style()->standardIcon(QStyle::SP_DialogCloseButton));
-        } else if (name == "Close project"){
-            action->setIcon(QApplication::style()->standardIcon(QStyle::SP_DialogCloseButton));
-        } else if (name == "Quit"){
-            action->setIcon(QIcon("pics/quit.png"));
+    for (int i=0; i < fileActionNames.size(); ++i){
+        QAction *action = new QAction(fileActionNames[i], this);
+        switch(i){
+        case(0):
+            break;
+        case(1):
+            break;
+        case(2):
+            break;
+        case(3):
+            break;
+        case(4):
+            break;
+        case(5):
+            break;
+        case(6):
+            break;
+        case(7):
             connect(action, &QAction::triggered, qApp, &QApplication::quit);
+            break;
         }
+        action->setIcon(QIcon(fileActionIcons[i]));
         fileMenu->addAction(action);
     }
 
-    for (const QString &name : editActionNames){
-        QAction *action = new QAction(name, this);
-        if (name == "Redo"){
-            action->setIcon(QApplication::style()->standardIcon(QStyle::SP_ArrowBack));
-        } else if (name == "Undo"){
-            action->setIcon(QApplication::style()->standardIcon(QStyle::SP_ArrowForward));
+    for (int i=0; i < editActionNames.size(); ++i){
+        QAction *action = new QAction(editActionNames[i], this);
+        switch(i){
+        case(0):
+            break;
+        case(1):
+            break;
         }
+        action->setIcon(QIcon(editActionIcons[i]));
         editMenu->addAction(action);
     }
 
-    for (const QString &name : optionsActionNames){
-        QAction *action = new QAction(name, this);
-        if (name == "General"){
-            action->setIcon(QIcon("pics/general.png"));
-        } else if (name == "Style"){
-            action->setIcon(QIcon("pics/style.png"));
+    for (int i=0; i < optionsActionNames.size(); ++i){
+        QAction *action = new QAction(optionsActionNames[i], this);
+        switch(i){
+        case(0):
+            break;
+        case(1):
+            break;
         }
+        action->setIcon(QIcon(optionsActionIcons[i]));
         optionsMenu->addAction(action);
     }
 }
