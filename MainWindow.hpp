@@ -10,7 +10,9 @@
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QHBoxLayout>
+#include <QDebug>
 #include <QStyle>
+#include <QFileDialog>
 
 
 class MainWindow : public QMainWindow
@@ -29,6 +31,8 @@ public:
     void createOpenFilesWidget();
 
     ~MainWindow();
+private slots:
+    void openFile();
 private:
     QWidget *centralWidget;
 

@@ -45,8 +45,10 @@ void MainWindow::initMenu(){
         case(1):
             break;
         case(2):
+            connect(action, &QAction::triggered, this, &MainWindow::openFile);
             break;
         case(3):
+            connect(action, &QAction::triggered, this, &MainWindow::openFile);
             break;
         case(4):
             break;
@@ -164,3 +166,20 @@ void MainWindow::initEditor(){
 }
 
 MainWindow::~MainWindow() {}
+
+void MainWindow::openFile()
+{
+    QString fileName = QFileDialog::getOpenFileName(
+        this,
+        tr("Open File"),
+        "",
+        tr("All Files (*)")
+        );
+
+    if (fileName.isEmpty()) {
+        qDebug() << "Canceled";
+        return;
+    }
+
+    qDebug() << "Selected file:" << fileName;
+}
