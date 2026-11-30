@@ -6,10 +6,12 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    mainwindow.cpp
+    MainWindow.cpp \
+    FileDialogWindow.cpp
 
 HEADERS += \
-    mainwindow.hpp
+    MainWindow.hpp \
+    FileDialogWindow.hpp
 
 INCLUDEPATH += headers
 
