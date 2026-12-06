@@ -4,12 +4,10 @@ MainWindow::MainWindow(QWidget* parent): QMainWindow(parent)
 {
     setWindowTitle("TranzSim");
     resize(1920, 1080);
-    setWindowIcon(QIcon("pics/icon.png"));
-    centralWidget = new QWidget(this);
+    setWindowIcon(QIcon(":/pics/icon.png"));
+    splitter = new QSplitter(Qt::Horizontal, this);
 
-    mainLayout = new QHBoxLayout(centralWidget);
-
-    setCentralWidget(centralWidget);
+    setCentralWidget(splitter);
 
     initMenu();
     initCentralWidget();
@@ -93,9 +91,14 @@ void MainWindow::initCentralWidget(){
     initProjectBar();
     initEditor();
 
-    mainLayout->setContentsMargins(5, 5, 5, 5);
-    mainLayout->addWidget(projectBarWidget, 1);
-    mainLayout->addWidget(editorWidget, 4);
+    splitter->setContentsMargins(5, 5, 5, 5);
+    splitter->addWidget(projectBarWidget);
+    splitter->addWidget(editorWidget);
+
+    splitter->setStretchFactor(0, 1);
+    splitter->setStretchFactor(1, 4);
+
+    splitter->setSizes({300, 1200});
 }
 
 void MainWindow::initProjectBar(){
@@ -125,8 +128,7 @@ void MainWindow::createProjectWidget(){
     QVBoxLayout *contentLayout = new QVBoxLayout(content);
     QLabel* emptyProject = new QLabel("No active projects");
     contentLayout->addWidget(emptyProject, 0, Qt::AlignCenter);
-    content->setStyleSheet("background-color: #dddddd;");
-
+    content->setStyleSheet("background: #dddddd;");
     projectLayout->setContentsMargins(0, 0, 0, 0);
     projectLayout->addWidget(header, 1);
     projectLayout->addWidget(content, 20);
