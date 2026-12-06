@@ -1,0 +1,16 @@
+<RCC>
+    <qresource prefix="/">
+        <file>pics/close.png</file>
+        <file>pics/general.png</file>
+        <file>pics/icon.png</file>
+        <file>pics/newF.png</file>
+        <file>pics/newP.png</file>
+        <file>pics/openF.png</file>
+        <file>pics/openP.png</file>
+        <file>pics/quit.png</file>
+        <file>pics/redo.png</file>
+        <file>pics/save.png</file>
+        <file>pics/style.png</file>
+        <file>pics/undo.png</file>
+    </qresource>
+</RCC>
