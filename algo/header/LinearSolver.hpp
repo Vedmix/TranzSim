@@ -9,14 +9,16 @@ struct Result
 
 class LinearSolver
 {
-private:
-    static const double normalDeviation = 1e-9;
 public:
     using Matrix = std::vector<std::vector<double>>;
     using Vector = std::vector<double>;
+private:
+    const double normalDeviation = 1e-9;
+    void substractStrings(Vector& destV, const Vector& srcV, double cf);
+public:
 
     LinearSolver();
     ~LinearSolver();
 
-    Result solve(const Matrix& A, const Vector& b) const;
+    Result solve(Matrix& A, const Vector& b);
 };
