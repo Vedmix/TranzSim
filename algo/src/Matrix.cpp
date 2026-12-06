@@ -73,7 +73,9 @@ void Matrix::substractRows(const size_t rowIdxDest, const size_t rowIdxSrc, doub
     if(rowIdxDest>=rows || rowIdxSrc>=rows) throw std::out_of_range("Error: INDEX OUT OF RANGE");
 
     for(size_t i=0;i<cols;i++){
-        mtx[rowIdxDest][i] -= mtx[rowIdxSrc][i]*cf;
+        if(std::abs(mtx[rowIdxSrc][i]) > eps){
+            mtx[rowIdxDest][i] -= mtx[rowIdxSrc][i]*cf;
+        }
     }
 }
 
@@ -95,5 +97,70 @@ void Matrix::divideRow(const size_t rowIdxDest, double cf)
     }
 }
 
+bool Matrix::isNullRow(const size_t rowIdxSrc)
+{
+    for(double num:mtx[rowIdxSrc])
+        if(std::abs(num)>eps) return false;
+    return true;
+}
+
+void Matrix::removeNullRows()
+{
+    auto begin = mtx.begin();
+    for(size_t i=0;i<mtx.size();){
+        if(isNullRow(i)) mtx.erase(begin+i); 
+        else i++;
+    }
+    rows = mtx.size();
+}
+
+Matrix Matrix::doTriangleMatrix()
+{
+    Matrix res(*this);
+
+    size_t pivotRowIdx = 0;
+    for(size_t col=0; col<res.cols && pivotRowIdx<res.rows; col++){
+        size_t pivotRow = res.rows;
+        for(size_t r=pivotRowIdx; r<res.rows; r++){
+            if(std::abs(res.mtx[r][col]) > res.eps){
+                pivotRow = r;
+                break;
+            }
+        }
+        if(pivotRow == res.rows) continue; //column is null
+
+        if(pivotRow!=pivotRowIdx) std::swap(res.mtx[pivotRow], res.mtx[pivotRowIdx]);
+
+        double pivot = res.mtx[pivotRowIdx][col];
+        for(size_t j=col; j<res.cols; j++){
+            res.mtx[pivotRowIdx][j] /= pivot;
+        }
+
+        //put 0 on elems below
+        for(size_t r=pivotRowIdx+1; r<res.rows; r++){
+            double factor = res.mtx[r][col];
+            if(std::abs(factor) <= res.eps) continue;
+            res.substractRows(r, pivotRowIdx, factor);
+        }
+        pivotRowIdx++;
+    }
+    res.removeNullRows();
+    return res;
+}
+
+void Matrix::print()
+{
+    for(size_t i=0;i<rows;i++){
+        for(size_t j=0;j<cols;j++){
+            if(!(std::abs(mtx[i][j]) > eps)){
+                mtx[i][j]=0;
+            }
+            std::cout << mtx[i][j] << ' ';
+        }
+        std::cout << '\n';
+    }
+}
+
 size_t Matrix::getCols(){return cols;}
 size_t Matrix::getRows(){return rows;}
+void Matrix::setEps(double _eps){eps=_eps;}
