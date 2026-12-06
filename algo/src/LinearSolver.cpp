@@ -13,9 +13,5 @@ void LinearSolver::substractStrings(Vector& destV, const Vector& srcV, double cf
 
 Result LinearSolver::solve(Matrix& A, const Vector& b)
 {
-    
-    
-
-
     return {false, {}};
 }
