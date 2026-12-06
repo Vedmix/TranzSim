@@ -72,8 +72,26 @@ void Matrix::substractRows(const size_t rowIdxDest, const size_t rowIdxSrc, doub
 {
     if(rowIdxDest>=rows || rowIdxSrc>=rows) throw std::out_of_range("Error: INDEX OUT OF RANGE");
 
-    for(int i=0;i<cols;i++){
+    for(size_t i=0;i<cols;i++){
         mtx[rowIdxDest][i] -= mtx[rowIdxSrc][i]*cf;
+    }
+}
+
+void Matrix::multiplyRow(const size_t rowIdxDest, double cf)
+{
+    if(rowIdxDest>=rows) throw std::out_of_range("Error: INDEX OUT OF RANGE");
+
+    for(size_t i=0;i<cols;i++){
+        mtx[rowIdxDest][i] *= cf;
+    }
+}
+
+void Matrix::divideRow(const size_t rowIdxDest, double cf)
+{
+    if(rowIdxDest>=rows) throw std::out_of_range("Error: INDEX OUT OF RANGE");
+
+    for(size_t i=0;i<cols;i++){
+        mtx[rowIdxDest][i] /= cf;
     }
 }
 

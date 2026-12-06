@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include "Matrix.hpp"
 
 struct Result
 {
@@ -10,12 +11,10 @@ struct Result
 class LinearSolver
 {
 public:
-    using Matrix = std::vector<std::vector<double>>;
     using Vector = std::vector<double>;
 private:
     const double normalDeviation = 1e-9;
 public:
-
     LinearSolver();
     ~LinearSolver();
 

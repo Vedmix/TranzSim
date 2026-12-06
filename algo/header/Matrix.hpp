@@ -15,12 +15,14 @@ public:
     ~Matrix();
 
     Matrix& operator=(const Matrix& other);
-
+    
     double at(size_t row, size_t col) const;
     void add(size_t row, size_t col, double value);
     void zero();
     void clear();
     void substractRows(const size_t rowIdxDest, const size_t rowIdxSrc, double cf);
+    void multiplyRow(const size_t rowIdxDest, double cf);
+    void divideRow(const size_t rowIdxDest, double cf);
 
     size_t getCols();
     size_t getRows();
