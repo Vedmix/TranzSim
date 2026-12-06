@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include <stdexcept>
 
 class Matrix
 {
@@ -9,7 +10,7 @@ private:
     size_t rows;
 public:
     Matrix(size_t _rows, size_t _cols);
-    Matrix(const std::vector<std::vector<double>> _mtx, size_t _rows, size_t _cols);
+    Matrix(const std::vector<std::vector<double>>& _mtx);
     Matrix(const Matrix& _mtx);
     ~Matrix();
 
@@ -19,6 +20,7 @@ public:
     void add(size_t row, size_t col, double value);
     void zero();
     void clear();
+    void substractRows(const size_t rowIdxDest, const size_t rowIdxSrc, double cf);
 
     size_t getCols();
     size_t getRows();

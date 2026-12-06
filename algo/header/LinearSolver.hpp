@@ -14,7 +14,6 @@ public:
     using Vector = std::vector<double>;
 private:
     const double normalDeviation = 1e-9;
-    void substractStrings(Vector& destV, const Vector& srcV, double cf);
 public:
 
     LinearSolver();
