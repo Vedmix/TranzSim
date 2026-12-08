@@ -6,10 +6,12 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    MainWindow.cpp
+    MainWindow.cpp \
+    Editor.cpp
 
 HEADERS += \
-    MainWindow.hpp
+    MainWindow.hpp \
+    Editor.hpp
 
 INCLUDEPATH += headers
 
