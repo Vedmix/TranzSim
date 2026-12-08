@@ -1,4 +1,4 @@
-
+#include "EditorWidget.hpp"
 #include <QMainWindow>
 #include <QPushButton>
 #include <QApplication>
@@ -41,7 +41,7 @@ private:
     QWidget *projectWidget;
     QWidget *fileIsOpenWidget;
 
-    QWidget *editorWidget;
+    EditorWidget *editorWidget;
 
     QSplitter *splitter;
 

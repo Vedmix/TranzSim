@@ -1,4 +1,5 @@
 #include "MainWindow.hpp"
+#include "EditorWidget.hpp"
 
 MainWindow::MainWindow(QWidget* parent): QMainWindow(parent)
 {
@@ -160,11 +161,8 @@ void MainWindow::createOpenFilesWidget(){
 }
 
 void MainWindow::initEditor(){
-    editorWidget = new QWidget();
-    editorWidget->setStyleSheet("background-color: #dddddd;");
-    QVBoxLayout *editorLayout = new QVBoxLayout(editorWidget);
-
-
+    editorWidget = new EditorWidget(this);
+    editorWidget->drawGrid(200, true, 50);
 }
 
 MainWindow::~MainWindow() {}

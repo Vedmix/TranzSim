@@ -1,4 +1,4 @@
-QT += core gui widgets
+QT += core gui widgets openglwidgets
 
 TARGET = bin/TranzSim
 TEMPLATE = app
@@ -7,11 +7,11 @@ CONFIG += c++17
 SOURCES += \
     main.cpp \
     MainWindow.cpp \
-    Editor.cpp
+    EditorWidget.cpp
 
 HEADERS += \
     MainWindow.hpp \
-    Editor.hpp
+    EditorWidget.hpp
 
 INCLUDEPATH += headers
 
