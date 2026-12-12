@@ -148,6 +148,49 @@ Matrix Matrix::doTriangleMatrix()
     return res;
 }
 
+Matrix Matrix::doDiagonalMatrix()
+{
+    Matrix res(*this);
+    if(res.cols == 0) return res;
+
+    size_t pivotRowIdx = 0;
+    for(size_t col=0; col+1<res.cols && pivotRowIdx<res.rows; col++){
+        size_t pivotRow = pivotRowIdx;
+        while(pivotRow<res.rows && std::abs(res.mtx[pivotRow][col]) <= res.eps){
+            pivotRow++;
+        }
+        if(pivotRow == res.rows) continue;
+
+        if(pivotRow != pivotRowIdx) std::swap(res.mtx[pivotRow], res.mtx[pivotRowIdx]);
+
+        double pivot = res.mtx[pivotRowIdx][col];
+        for(size_t j=col; j<res.cols; j++){
+            res.mtx[pivotRowIdx][j] /= pivot;
+        }
+
+        for(size_t row=0; row<res.rows; row++){
+            if(row == pivotRowIdx) continue;
+
+            double factor = res.mtx[row][col];
+            if(std::abs(factor) <= res.eps) continue;
+
+            for(size_t j=col; j<res.cols; j++){
+                res.mtx[row][j] -= factor * res.mtx[pivotRowIdx][j];
+            }
+        }
+        pivotRowIdx++;
+    }
+
+    for(size_t row=0; row<res.rows; row++){
+        for(size_t col=0; col<res.cols; col++){
+            if(std::abs(res.mtx[row][col]) <= res.eps){
+                res.mtx[row][col] = 0;
+            }
+        }
+    }
+    return res;
+}
+
 void Matrix::print()
 {
     for(size_t i=0;i<rows;i++){
