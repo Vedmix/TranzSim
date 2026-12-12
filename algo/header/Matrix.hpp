@@ -28,6 +28,7 @@ public:
     bool isNullRow(const size_t rowIdxSrc);
     void removeNullRows();
     Matrix doTriangleMatrix();
+    Matrix doJordanGaussMatrix();
     void print();
 
     size_t getCols();

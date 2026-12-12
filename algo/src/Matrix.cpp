@@ -1,4 +1,6 @@
 #include "../header/Matrix.hpp"
+#include <algorithm>
+#include <cmath>
 
 Matrix::Matrix(size_t _rows, size_t _cols)
 {
@@ -71,36 +73,45 @@ void Matrix::clear()
 void Matrix::substractRows(const size_t rowIdxDest, const size_t rowIdxSrc, double cf)
 {
     if(rowIdxDest>=rows || rowIdxSrc>=rows) throw std::out_of_range("Error: INDEX OUT OF RANGE");
+    if(std::abs(cf) <= eps) return;
 
     for(size_t i=0;i<cols;i++){
-        if(std::abs(mtx[rowIdxSrc][i]) > eps){
-            mtx[rowIdxDest][i] -= mtx[rowIdxSrc][i]*cf;
-        }
+        mtx[rowIdxDest][i] -= mtx[rowIdxSrc][i]*cf;
     }
 }
 
 void Matrix::multiplyRow(const size_t rowIdxDest, double cf)
 {
-    if(rowIdxDest>=rows) throw std::out_of_range("Error: INDEX OUT OF RANGE");
+    if(rowIdxDest >= rows)
+        throw std::out_of_range("Error: INDEX OUT OF RANGE");
 
-    for(size_t i=0;i<cols;i++){
+    for(size_t i = 0; i < cols; i++){
         mtx[rowIdxDest][i] *= cf;
+        if(std::abs(mtx[rowIdxDest][i]) <= eps)
+            mtx[rowIdxDest][i] = 0;
     }
 }
 
 void Matrix::divideRow(const size_t rowIdxDest, double cf)
 {
-    if(rowIdxDest>=rows) throw std::out_of_range("Error: INDEX OUT OF RANGE");
+    if(rowIdxDest >= rows)
+        throw std::out_of_range("Error: INDEX OUT OF RANGE");
+    if(std::abs(cf) <= eps)
+        throw std::invalid_argument("Error: Division by 0!");
 
-    for(size_t i=0;i<cols;i++){
+    for(size_t i = 0; i < cols; i++){
         mtx[rowIdxDest][i] /= cf;
+        if(std::abs(mtx[rowIdxDest][i]) <= eps)
+            mtx[rowIdxDest][i] = 0;
     }
 }
 
 bool Matrix::isNullRow(const size_t rowIdxSrc)
 {
-    for(double num:mtx[rowIdxSrc])
-        if(std::abs(num)>eps) return false;
+    if(rowIdxSrc >= rows)
+        throw std::out_of_range("Error: INDEX OUT OF RANGE");
+    for(double num : mtx[rowIdxSrc])
+        if(std::abs(num) > eps) return false;
     return true;
 }
 
@@ -148,11 +159,53 @@ Matrix Matrix::doTriangleMatrix()
     return res;
 }
 
+Matrix Matrix::doJordanGaussMatrix()
+{
+    Matrix res(*this);
+    size_t pivotRowIdx = 0;
+
+    for(size_t col = 0; col < res.cols && pivotRowIdx < res.rows; col++){
+        size_t pivotRow = res.rows;
+        double bestAbs = res.eps;
+        for(size_t row = pivotRowIdx; row < res.rows; row++){
+            double a = std::abs(res.mtx[row][col]);
+            if(a > bestAbs){
+                bestAbs = a;
+                pivotRow = row;
+            }
+        }
+        if(pivotRow == res.rows) continue;
+
+        if(pivotRow != pivotRowIdx)
+            std::swap(res.mtx[pivotRow], res.mtx[pivotRowIdx]);
+
+        for(size_t row = 0; row < res.rows; row++){
+            if(row == pivotRowIdx) continue;
+
+            double factor = res.mtx[row][col] / res.mtx[pivotRowIdx][col];
+            if(std::abs(factor) <= res.eps){
+                res.mtx[row][col] = 0;
+                continue;
+            }
+
+            for(size_t j = 0; j < res.cols; j++){
+                res.mtx[row][j] -= factor * res.mtx[pivotRowIdx][j];
+                if(std::abs(res.mtx[row][j]) <= res.eps)
+                    res.mtx[row][j] = 0;
+            }
+        }
+
+        pivotRowIdx++;
+    }
+
+    return res;
+}
+
 void Matrix::print()
 {
     for(size_t i=0;i<rows;i++){
         for(size_t j=0;j<cols;j++){
-            if(!(std::abs(mtx[i][j]) > eps)){
+            if(std::abs(mtx[i][j]) <= eps){
                 mtx[i][j]=0;
             }
             std::cout << mtx[i][j] << ' ';

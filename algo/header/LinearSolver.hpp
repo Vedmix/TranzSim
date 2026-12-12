@@ -18,5 +18,5 @@ public:
     LinearSolver();
     ~LinearSolver();
 
-    Result solve(Matrix& A, const Vector& b);
+    Result solve(Matrix& mtx, Vector& vect);
 };

@@ -12,7 +12,7 @@ int main()
         }
     }
     Matrix mtx1(vect);
-    Matrix mtxtr = mtx1.doTriangleMatrix();
+    Matrix mtxtr = mtx1.doJordanGaussMatrix();
     std::cout << '\n';
     mtxtr.print();
     return 0;

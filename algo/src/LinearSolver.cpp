@@ -4,7 +4,7 @@ LinearSolver::LinearSolver(){}
 
 LinearSolver::~LinearSolver(){}
 
-Result LinearSolver::solve(Matrix& A, const Vector& b)
+Result LinearSolver::solve(Matrix& A)
 {
     
     return {false, {}};
