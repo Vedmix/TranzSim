@@ -24,6 +24,7 @@ private:
     void paintEvent(QPaintEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
 
     //параметры сетки
     double gridScale = 20.0;
@@ -34,6 +35,10 @@ private:
     double gridStep = 0.0;
     QPointF mousePosition;
     QPointF gridPosition;
+
+    //параметр перемещения координат
+    QPointF viewOffset = QPointF(0, 0);
+    const double moveStep = 0.25;
 
     QPointF screenToWorld(const QPointF& pos) const; //перевод координат из рабочей области в экранные
     QPointF worldToScreen(const QPointF& pos) const; //перевод координат из жкранной области в рабочие

@@ -162,7 +162,7 @@ void MainWindow::createOpenFilesWidget(){
 
 void MainWindow::initEditor(){
     editorWidget = new EditorWidget(this);
-    editorWidget->drawGrid(200, true, 50);
+    editorWidget->drawGrid(100, true, 20);
 }
 
 MainWindow::~MainWindow() {}
