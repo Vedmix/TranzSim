@@ -140,7 +140,35 @@ void EditorWidget::mouseMoveEvent(QMouseEvent *event)
 {
     mousePosition = event->position();
 
+    if (isDragging) {
+        QPoint delta = event->pos() - lastMousePosition;
+
+        viewOffset.rx() -= double(delta.x()) / gridScale;
+        viewOffset.ry() += double(delta.y()) / gridScale;
+
+        lastMousePosition = event->pos();
+
+        drawGrid(gridScale, useDivisions, divisionScale);
+    }
+
     gridPosition = snapToGrid(screenToWorld(mousePosition));
 
     update();
+}
+
+void EditorWidget::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton) {
+        isDragging = false;
+        setCursor(Qt::ArrowCursor);
+    }
+}
+
+void EditorWidget::mousePressEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton) {
+        isDragging = true;
+        lastMousePosition = event->pos();
+        setCursor(Qt::ClosedHandCursor);
+    }
 }
