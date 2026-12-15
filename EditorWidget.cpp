@@ -28,7 +28,7 @@ void EditorWidget::resizeEvent(QResizeEvent *event)
     drawGrid(gridScale, useDivisions, divisionScale);
 }
 
-void EditorWidget::drawGrid(double gridScale_, bool useDivisions_, double divisionScale_)
+void EditorWidget::drawGrid(double gridScale_, bool useDivisions_, double divisionScale_, bool useAxes)
 {
     gridScale = gridScale_;
     useDivisions = useDivisions_;
@@ -75,9 +75,19 @@ void EditorWidget::drawGrid(double gridScale_, bool useDivisions_, double divisi
         }
     }
 
+    if(useAxes){
+        painter.setPen(QPen(QColor(138, 43, 226), 4));
+
+        QPointF origin = worldToScreen(QPointF(0, 0));
+
+        painter.drawLine(QPointF(0, origin.y()),QPointF(width(), origin.y()));
+        painter.drawLine(QPointF(origin.x(), 0), QPointF(origin.x(), height()));
+    }
+
     painter.end();
     update();
 }
+
 
 void EditorWidget::drawCoordinates(QPainter& painter)
 {

@@ -14,7 +14,7 @@ public:
     ~EditorWidget();
 
     //void drawGrid(int scale, bool useDivisions, int w, int h);
-    void drawGrid(double gridScale_ = 200, bool useDivisions_ = false, double divisionScale_ = 0);
+    void drawGrid(double gridScale_ = 200, bool useDivisions_ = false, double divisionScale_ = 0, bool useAxes_ = true);
     void drawCoordinates(QPainter& painter); //отображение координат на экране
     //void drawAces(int w, int h);
     //void drawTranzistorZone(float x1, float x2, float x3, float x4);
