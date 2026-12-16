@@ -81,6 +81,7 @@ void MainWindow::initMenu(){
         case(0):
             break;
         case(1):
+            connect(action, &QAction::triggered,this, &MainWindow::openSettings);
             break;
         }
         action->setIcon(QIcon(optionsActionIcons[i]));
@@ -162,7 +163,7 @@ void MainWindow::createOpenFilesWidget(){
 
 void MainWindow::initEditor(){
     editorWidget = new EditorWidget(this);
-    editorWidget->drawGrid(100, true, 20);
+    editorWidget->drawGrid(100, true, 20, true);
 }
 
 MainWindow::~MainWindow() {}
@@ -182,4 +183,13 @@ void MainWindow::openFile()
     }
 
     qDebug() << "Selected file:" << fileName;
+}
+
+void MainWindow::openSettings()
+{
+    SettingsWidget window(editorWidget->getGridScale(),editorWidget->getUseDivisions(),editorWidget->getDivisionScale(),editorWidget->getUseAxes(),this);
+
+    if (window.exec() == QDialog::Accepted) {
+        editorWidget->drawGrid(window.getGridScale(),window.getUseDivisions(),window.getDivisionScale(),window.getUseAxes());
+    }
 }

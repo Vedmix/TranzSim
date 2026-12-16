@@ -13,11 +13,14 @@ public:
     EditorWidget(QWidget *parent = nullptr);
     ~EditorWidget();
 
-    //void drawGrid(int scale, bool useDivisions, int w, int h);
+    //void drawTranzistorZone(float x1, float x2, float x3, float x4);
     void drawGrid(double gridScale_ = 200, bool useDivisions_ = false, double divisionScale_ = 0, bool useAxes_ = true);
     void drawCoordinates(QPainter& painter); //отображение координат на экране
-    //void drawAces(int w, int h);
-    //void drawTranzistorZone(float x1, float x2, float x3, float x4);
+
+    double getGridScale() const;
+    bool getUseDivisions() const;
+    double getDivisionScale() const;
+    bool getUseAxes() const;
 private:
     QPixmap canvas;
 
@@ -32,6 +35,7 @@ private:
     double gridScale = 20.0;
     bool useDivisions = false;
     double divisionScale = 0.0;
+    bool useAxes = true;
 
     //параметры привязки координат
     double gridStep = 0.0;

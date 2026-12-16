@@ -7,11 +7,13 @@ CONFIG += c++17
 SOURCES += \
     main.cpp \
     ui/source/MainWindow.cpp \
-    ui/source/EditorWidget.cpp
+    ui/source/EditorWidget.cpp \
+    ui/source/SettingsWidget.cpp
 
 HEADERS += \
     ui/headers/MainWindow.hpp \
-    ui/headers/EditorWidget.hpp
+    ui/headers/EditorWidget.hpp \
+    ui/headers/SettingsWidget.hpp
 
 INCLUDEPATH += headers
 
