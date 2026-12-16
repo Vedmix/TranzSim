@@ -1,5 +1,5 @@
-#include "MainWindow.hpp"
-#include "EditorWidget.hpp"
+#include "ui/headers/MainWindow.hpp"
+#include "ui/headers/EditorWidget.hpp"
 
 MainWindow::MainWindow(QWidget* parent): QMainWindow(parent)
 {

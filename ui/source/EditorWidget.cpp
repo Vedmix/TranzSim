@@ -1,4 +1,4 @@
-#include "EditorWidget.hpp"
+#include "ui/headers/EditorWidget.hpp"
 
 
 EditorWidget::EditorWidget(QWidget *parent): QWidget(parent)

@@ -1,4 +1,4 @@
-#include "MainWindow.hpp"
+#include "ui/headers/MainWindow.hpp"
 
 #include <QApplication>
 
