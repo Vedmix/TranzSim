@@ -6,12 +6,12 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    MainWindow.cpp \
-    EditorWidget.cpp
+    ui/source/MainWindow.cpp \
+    ui/source/EditorWidget.cpp
 
 HEADERS += \
-    MainWindow.hpp \
-    EditorWidget.hpp
+    ui/headers/MainWindow.hpp \
+    ui/headers/EditorWidget.hpp
 
 INCLUDEPATH += headers
 
