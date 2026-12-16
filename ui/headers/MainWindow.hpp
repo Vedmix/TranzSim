@@ -1,4 +1,5 @@
 #include "EditorWidget.hpp"
+#include "SettingsWidget.hpp"
 #include <QMainWindow>
 #include <QPushButton>
 #include <QApplication>
@@ -34,6 +35,7 @@ public:
     ~MainWindow();
 private slots:
     void openFile();
+    void openSettings();
 private:
     QWidget *centralWidget;
 

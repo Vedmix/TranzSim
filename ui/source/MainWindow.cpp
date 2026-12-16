@@ -1,5 +1,5 @@
-#include "MainWindow.hpp"
-#include "EditorWidget.hpp"
+#include "ui/headers/MainWindow.hpp"
+#include "ui/headers/EditorWidget.hpp"
 
 MainWindow::MainWindow(QWidget* parent): QMainWindow(parent)
 {
@@ -81,6 +81,7 @@ void MainWindow::initMenu(){
         case(0):
             break;
         case(1):
+            connect(action, &QAction::triggered,this, &MainWindow::openSettings);
             break;
         }
         action->setIcon(QIcon(optionsActionIcons[i]));
@@ -182,4 +183,13 @@ void MainWindow::openFile()
     }
 
     qDebug() << "Selected file:" << fileName;
+}
+
+void MainWindow::openSettings()
+{
+
+    SettingsWidget dialog(100.0, true, 20.0, true, this);
+    dialog.exec();
+
+
 }
