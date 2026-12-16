@@ -17,11 +17,12 @@ class SettingsWidget : public QDialog
     Q_OBJECT
 public:
     SettingsWidget(double gridScale, bool useDivisions,double divisionScale, bool useAxes,QWidget *parent = nullptr);
-private:
-    void initInterface();
-    void initEditorTab();
-    void initButtons();
 
+    double getGridScale() const;
+    bool getUseDivisions() const;
+    double getDivisionScale() const;
+    bool getUseAxes() const;
+private:
     QTabWidget *tabWidget;
     QWidget *editorTab;
 
@@ -33,4 +34,10 @@ private:
 
     QPushButton *okButton;
     QPushButton *cancelButton;
+
+    void initInterface();
+    void initEditorTab();
+    void initButtons();
+
+
 };

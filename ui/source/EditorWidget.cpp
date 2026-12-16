@@ -25,15 +25,16 @@ void EditorWidget::resizeEvent(QResizeEvent *event)
 {
     QWidget::resizeEvent(event);
 
-    drawGrid(gridScale, useDivisions, divisionScale);
+    drawGrid(gridScale, useDivisions, divisionScale, useAxes);
 }
 
-void EditorWidget::drawGrid(double gridScale_, bool useDivisions_, double divisionScale_, bool useAxes)
+void EditorWidget::drawGrid(double gridScale_, bool useDivisions_, double divisionScale_, bool useAxes_)
 {
     gridScale = gridScale_;
     useDivisions = useDivisions_;
     divisionScale = divisionScale_;
     gridStep =  divisionScale_  / gridScale_;
+    useAxes = useAxes_;
 
     if (canvas.size() != size()) {
         canvas = QPixmap(size());
@@ -143,7 +144,7 @@ void EditorWidget::keyPressEvent(QKeyEvent *event)
         return;
     }
 
-    drawGrid(gridScale, useDivisions, divisionScale);
+    drawGrid(gridScale, useDivisions, divisionScale, useAxes);
 }
 
 void EditorWidget::mouseMoveEvent(QMouseEvent *event)
@@ -158,7 +159,7 @@ void EditorWidget::mouseMoveEvent(QMouseEvent *event)
 
         lastMousePosition = event->pos();
 
-        drawGrid(gridScale, useDivisions, divisionScale);
+        drawGrid(gridScale, useDivisions, divisionScale, useAxes);
     }
 
     gridPosition = snapToGrid(screenToWorld(mousePosition));
@@ -181,4 +182,24 @@ void EditorWidget::mousePressEvent(QMouseEvent *event)
         lastMousePosition = event->pos();
         setCursor(Qt::ClosedHandCursor);
     }
+}
+
+double EditorWidget::getGridScale() const
+{
+    return gridScale;
+}
+
+bool EditorWidget::getUseDivisions() const
+{
+    return useDivisions;
+}
+
+double EditorWidget::getDivisionScale() const
+{
+    return divisionScale;
+}
+
+bool EditorWidget::getUseAxes() const
+{
+    return useAxes;
 }

@@ -74,3 +74,24 @@ void SettingsWidget::initButtons()
     okButton = new QPushButton("OK");
     cancelButton = new QPushButton("Cancel");
 }
+
+
+double SettingsWidget::getGridScale() const
+{
+    return gridScaleSpinBox->value();
+}
+
+bool SettingsWidget::getUseDivisions() const
+{
+    return useDivisionsCheckBox->isChecked();
+}
+
+double SettingsWidget::getDivisionScale() const
+{
+    return divisionScaleSpinBox->value();
+}
+
+bool SettingsWidget::getUseAxes() const
+{
+    return useAxesCheckBox->isChecked();
+}

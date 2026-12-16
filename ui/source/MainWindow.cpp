@@ -163,7 +163,7 @@ void MainWindow::createOpenFilesWidget(){
 
 void MainWindow::initEditor(){
     editorWidget = new EditorWidget(this);
-    editorWidget->drawGrid(100, true, 20);
+    editorWidget->drawGrid(100, true, 20, true);
 }
 
 MainWindow::~MainWindow() {}
@@ -187,9 +187,9 @@ void MainWindow::openFile()
 
 void MainWindow::openSettings()
 {
+    SettingsWidget window(editorWidget->getGridScale(),editorWidget->getUseDivisions(),editorWidget->getDivisionScale(),editorWidget->getUseAxes(),this);
 
-    SettingsWidget dialog(100.0, true, 20.0, true, this);
-    dialog.exec();
-
-
+    if (window.exec() == QDialog::Accepted) {
+        editorWidget->drawGrid(window.getGridScale(),window.getUseDivisions(),window.getDivisionScale(),window.getUseAxes());
+    }
 }
